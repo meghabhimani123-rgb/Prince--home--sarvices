@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PRINCE HOME SERVICES</title>
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADcklEQVR4Xu3dW04jSRBA0enR/MH+V8oCWiOkUQ8PA762KzLrnG8opyOuinYXEr+enp7+gmv9fe03wr8ERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIR0BdeXl6++pJTE9Alr/Vo6AIBferPbjT0GQF97H0xGvqQgD7wWSsaek9Ab12uRENvCOh/vtPHd77mPH75c0+vrsji+fn5PKH4R/TXH9d/6orm9uNHWOpAQ2cPqBfQr7C0Uwd0q93f6jorOm9At936ba+2kJMGdI993+Oa850xoPtt+n5XHut0Ad17x/e+/jTnCugx233MqwxxooAeuddHvtaxzhLQ4zf6+Fc8xCkCOmqXR73uI23+MHXICjd+7LrzHWhIPdc96l/FtgHNqefVtPPcyp4BzdzWzFNFGwY0eU+Tz3ad3QKav6H5J/yRrQJaZTernPM79glora2sddoLNgloxX2seOb3dgho3U2se/L/LB/Q6jtY/fxrB7T69Df4P8aFA9qjntUbWvJh6k7pvLHcY9f17kAb17PiI7PFAtq7nhV/nK0U0BnqWa6hZQI6Tz1rNbRGQGerZ6GGFgjonPWs0tD0gM5czxINjQ5IPfMbmhuQev40dhpDAxo7rwPNnMnEgGZOaoKBkxkX0MAZjTJtPoMepk4bzXBDHrtOuQOp56eGTGxEQENmsZwJczs+oAlTWNfh0zs4oMPf/waOneGRAR37zndy4CQPC+jA97ylo+Y56GP8ZUcN6EBDPqhfdtgdiD0IiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiI5J/03Yu74e+MnvA3bl+5A5EIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIlnm78YzkzsQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEh+A8luKc45v9YRAAAAAElFTkSuQmCC">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADcklEQVR4Xu3dW04jSRBA0enR/MH+V8oCWiOkUQ8PA762KzLrnG8opyOuinYXEr+enp7+gmv9fe03wr8ERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIR0BdeXl6++pJTE9Alr/Vo6AIBferPbjT0GQF97H0xGvqQgD7wWSsaek9Ab12uRENvCOh/vtPHd77mPH75c0+vrsji+fn5PKH4R/TXH9d/6orm9uNHWOpAQ2cPqBfQr7C0Uwd0q93f6jorOm9At936ba+2kJMGdI993+Oa850xoPtt+n5XHut0Ad17x/e+/jTnCugx233MqwxxooAeuddHvtaxzhLQ4zf6+Fc8xCkCOmqXR73uI23+MHXICjd+7LrzHWhIPdc96l/FtgHNqefVtPPcyp4BzdzWzFNFGwY0eU+Tz3ad3QKav6H5J/yRrQJaZTernPM79glora2sddoLNgloxX2seOb3dgho3U2se/L/LB/Q6jtY/fxrB7T69Df4P8aFA9qjntUbWvJh6k7pvLHcY9f17kAb17PiI7PFAtq7nhV/nK0U0BnqWa6hZQI6Tz1rNbRGQGerZ6GGFgjonPWs0tD0gM5czxINjQ5IPfMbmhuQev40dhpDAxo7rwPNnMnEgGZOaoKBkxkX0MAZjTJtPoMepk4bzXBDHrtOuQOp56eGTGxEQENmsZwJczs+oAlTWNfh0zs4oMPf/waOneGRAR37zndy4CQPC+jA97ylo+Y56GP8ZUcN6EBDPqhfdtgdiD0IiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiI5J/03Yu74e+MnvA3bl+5A5EIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIlnm78YzkzsQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEh+A8luKc45v9YRAAAAAElFTkSuQmCC">
+  <style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;background:#0b0b0b;color:#fff;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #222}
+.brand,.head-actions{display:flex;align-items:center;gap:8px}
+.brand img{border-radius:8px}
+#tabs{display:flex;gap:8px;overflow-x:auto;max-width:760px;margin:0 auto;padding:10px 16px 0}
+main{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+input,select,textarea,button,.btn{font:inherit;min-height:44px;border-radius:10px;border:1px solid #333;background:#151515;color:#fff;padding:8px 12px}
+input,textarea,label select{width:100%;margin-top:4px}
+input[type=checkbox],input[type=radio]{width:20px;min-height:20px;margin:0 8px 0 0;accent-color:#fff}
+label{display:block;margin:10px 0}
+button,.btn{background:#fff;color:#000;border-color:#fff;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.5}
+.light,.ghost,#tabs button{background:#1b1b1b;color:#fff;border-color:#333}
+#tabs button{white-space:nowrap}
+#tabs button.on{background:#fff;color:#000}
+[hidden]{display:none!important}
+.wide{width:100%;margin-top:10px}
+.card{background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:16px;margin-bottom:12px}
+.narrow{max-width:420px;margin:16px auto}
+.muted{color:#aaa;font-size:14px;overflow-wrap:anywhere}
+.top,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.top{justify-content:space-between}
+.row{margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.svc{flex-direction:column;align-items:flex-start;background:#1b1b1b;color:#fff;border-color:#2a2a2a;padding:16px;text-align:left;border-radius:14px}
+.svc .ico{font-size:32px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats .card{padding:10px;text-align:center}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#2a2a2a}
+.completed,.paid,.accepted{background:#14421f}
+.pending,.assigned,.claimed,.unpaid{background:#4a3808}
+.cancelled{background:#4d1717}
+.qr{background:#fff;padding:12px;width:max-content;margin:10px 0;border-radius:8px}
+#toast{display:none;position:fixed;left:16px;right:16px;bottom:16px;background:#fff;color:#000;padding:12px;border-radius:10px;text-align:center}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADcklEQVR4Xu3dW04jSRBA0enR/MH+V8oCWiOkUQ8PA762KzLrnG8opyOuinYXEr+enp7+gmv9fe03wr8ERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIR0BdeXl6++pJTE9Alr/Vo6AIBferPbjT0GQF97H0xGvqQgD7wWSsaek9Ab12uRENvCOh/vtPHd77mPH75c0+vrsji+fn5PKH4R/TXH9d/6orm9uNHWOpAQ2cPqBfQr7C0Uwd0q93f6jorOm9At936ba+2kJMGdI993+Oa850xoPtt+n5XHut0Ad17x/e+/jTnCugx233MqwxxooAeuddHvtaxzhLQ4zf6+Fc8xCkCOmqXR73uI23+MHXICjd+7LrzHWhIPdc96l/FtgHNqefVtPPcyp4BzdzWzFNFGwY0eU+Tz3ad3QKav6H5J/yRrQJaZTernPM79glora2sddoLNgloxX2seOb3dgho3U2se/L/LB/Q6jtY/fxrB7T69Df4P8aFA9qjntUbWvJh6k7pvLHcY9f17kAb17PiI7PFAtq7nhV/nK0U0BnqWa6hZQI6Tz1rNbRGQGerZ6GGFgjonPWs0tD0gM5czxINjQ5IPfMbmhuQev40dhpDAxo7rwPNnMnEgGZOaoKBkxkX0MAZjTJtPoMepk4bzXBDHrtOuQOp56eGTGxEQENmsZwJczs+oAlTWNfh0zs4oMPf/waOneGRAR37zndy4CQPC+jA97ylo+Y56GP8ZUcN6EBDPqhfdtgdiD0IiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiI5J/03Yu74e+MnvA3bl+5A5EIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIlnm78YzkzsQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEh+A8luKc45v9YRAAAAAElFTkSuQmCC" alt="" width="34" height="34"><b>PRINCE HOME SERVICES</b></div>
+    <div class="head-actions">
+      <select id="lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="gu">ગુજરાતી</option>
+      </select>
+      <button id="logout" class="ghost" hidden></button>
+    </div>
+  </header>
+  <nav id="tabs"></nav>
+  <main id="view"><p class="muted">Loading…</p></main>
+  <div id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+// Supabase > Project Settings > API. Use the PUBLISHABLE (anon) key only, never service_role.
+const CONFIG = {
+  SUPABASE_URL: "https://szwuoewnumyovgumqcof.supabase.co",
+  SUPABASE_KEY: "sb_publishable_pzrl6t2HMLss40yjh2U01A_p0TgV_sZ"
+};
+</script>
+  <script>
+// Each line: key: [English, Hindi, Gujarati]. Change any text here.
+const TEXT = {
+  login:["Log in","लॉग इन","લોગ ઇન"],
+  signup:["Create account","खाता बनाएँ","ખાતું બનાવો"],
+  logout:["Log out","लॉग आउट","લોગ આઉટ"],
+  email:["Email","ईमेल","ઈમેલ"],
+  password:["Password (8+ characters)","पासवर्ड (8+ अक्षर)","પાસવર્ડ (8+ અક્ષર)"],
+  name:["Full name","पूरा नाम","પૂરું નામ"],
+  phone:["Mobile number","मोबाइल नंबर","મોબાઇલ નંબર"],
+  i_am:["I am a","मैं हूँ","હું છું"],
+  customer:["Customer","ग्राहक","ગ્રાહક"],
+  worker:["Worker","कारीगर","કારીગર"],
+  my_skills:["My work","मेरा काम","મારું કામ"],
+  services:["Services","सेवाएँ","સેવાઓ"],
+  plumber:["Plumber","प्लम्बर","પ્લમ્બર"],
+  electrician:["Electrician","इलेक्ट्रीशियन","ઇલેક્ટ્રિશિયન"],
+  renovation:["Home Renovation","घर की मरम्मत (रेनोवेशन)","ઘરનું રિનોવેશન"],
+  painter:["Painter","पेंटर","પેઇન્ટર"],
+  cleaner:["Cleaner","सफ़ाई कर्मी","સફાઈ કામદાર"],
+  ac_repair:["AC Repair","AC रिपेयर","AC રિપેરિંગ"],
+  carpenter:["Carpenter","बढ़ई","સુથાર"],
+  mason:["Mason","राजमिस्त्री","કડિયા"],
+  tv_repair:["TV Repair","TV रिपेयर","TV રિપેરિંગ"],
+  fridge_repair:["Refrigerator Repair","फ्रिज रिपेयर","ફ્રિજ રિપેરિંગ"],
+  washing_repair:["Washing Machine Repair","वॉशिंग मशीन रिपेयर","વોશિંગ મશીન રિપેરિંગ"],
+  choose_service:["What do you need?","आपको क्या काम है?","તમને કયું કામ છે?"],
+  starts_at:["Starts at","शुरू","શરૂ"],
+  book:["Book","बुक करें","બુક કરો"],
+  my_bookings:["My bookings","मेरी बुकिंग","મારી બુકિંગ"],
+  when:["Date and time","तारीख और समय","તારીખ અને સમય"],
+  address:["Full address","पूरा पता","પૂરું સરનામું"],
+  notes:["Describe the problem","समस्या बताइए","સમસ્યા જણાવો"],
+  use_location:["📍 Use my current location","📍 मेरी अभी की लोकेशन लें","📍 મારું હાલનું લોકેશન લો"],
+  location_ok:["Location saved ✓","लोकेशन मिल गई ✓","લોકેશન મળી ગયું ✓"],
+  location_fail:["Could not get location. Allow location permission.","लोकेशन नहीं मिली। लोकेशन की अनुमति दें।","લોકેશન મળ્યું નહીં. લોકેશનની પરવાનગી આપો."],
+  location_hint:["Without location, the office will choose a worker for you.","लोकेशन न देने पर ऑफिस आपके लिए कारीगर चुनेगा।","લોકેશન ન આપો તો ઓફિસ તમારા માટે કારીગર પસંદ કરશે."],
+  pay_by:["Payment","भुगतान","ચુકવણી"],
+  cash:["Cash","नकद","રોકડા"],
+  upi:["UPI","UPI","UPI"],
+  confirm_booking:["Confirm booking","बुकिंग पक्की करें","બુકિંગ કન્ફર્મ કરો"],
+  booked:["Booking received!","बुकिंग मिल गई!","બુકિંગ મળી ગયું!"],
+  back:["← Back","← वापस","← પાછા"],
+  none:["Nothing here yet.","अभी कुछ नहीं है।","હજી કંઈ નથી."],
+  pending:["Finding worker","कारीगर ढूँढ रहे हैं","કારીગર શોધી રહ્યા છીએ"],
+  assigned:["Waiting for worker","कारीगर के जवाब का इंतज़ार","કારીગરના જવાબની રાહ"],
+  accepted:["Accepted","स्वीकार","સ્વીકાર્યું"],
+  in_progress:["Work started","काम चालू","કામ ચાલુ"],
+  completed:["Completed","पूरा हुआ","પૂર્ણ"],
+  cancelled:["Cancelled","रद्द","રદ"],
+  unpaid:["Not paid","भुगतान बाकी","ચુકવણી બાકી"],
+  claimed:["Checking payment","भुगतान की जाँच जारी","ચુકવણીની તપાસ ચાલુ"],
+  paid:["Paid","भुगतान हो गया","ચુકવાઈ ગયું"],
+  cancel:["Cancel booking","बुकिंग रद्द करें","બુકિંગ રદ કરો"],
+  sure:["Are you sure?","क्या आप पक्का चाहते हैं?","શું તમે ચોક્કસ છો?"],
+  pay_upi:["Pay with UPI app","UPI ऐप से भुगतान करें","UPI એપથી ચૂકવો"],
+  scan_qr:["Or scan this QR, or copy the UPI ID","या यह QR स्कैन करें, या UPI ID कॉपी करें","અથવા આ QR સ્કેન કરો, અથવા UPI ID કોપી કરો"],
+  copy:["Copy UPI ID","UPI ID कॉपी करें","UPI ID કોપી કરો"],
+  copied:["Copied","कॉपी हो गया","કોપી થયું"],
+  utr:["After paying, enter the 12-digit UTR number","भुगतान के बाद 12 अंकों का UTR नंबर लिखें","ચૂકવ્યા પછી 12 આંકડાનો UTR નંબર લખો"],
+  i_paid:["I have paid","मैंने भुगतान कर दिया","મેં ચૂકવી દીધું"],
+  no_upi:["UPI is not set up yet. Please pay cash.","UPI अभी चालू नहीं है। कृपया नकद दें।","UPI હજી ચાલુ નથી. કૃપા કરી રોકડા આપો."],
+  switch_cash:["Pay cash instead","नकद देंगे","રોકડા આપીશ"],
+  switch_upi:["Pay by UPI instead","UPI से देंगे","UPI થી આપીશ"],
+  call:["📞 Call","📞 कॉल करें","📞 કૉલ કરો"],
+  help:["Help","मदद","મદદ"],
+  wait_approval:["Your account is waiting for admin approval.","आपका खाता एडमिन की मंज़ूरी का इंतज़ार कर रहा है।","તમારું ખાતું એડમિનની મંજૂરીની રાહ જુએ છે."],
+  online:["🟢 You are ONLINE. You can get jobs.","🟢 आप ऑनलाइन हैं। काम मिल सकता है।","🟢 તમે ઓનલાઇન છો. કામ મળી શકે છે."],
+  offline:["⚪ You are OFFLINE.","⚪ आप ऑफलाइन हैं।","⚪ તમે ઓફલાઇન છો."],
+  go_online:["Go online / update location","ऑनलाइन हों / लोकेशन अपडेट करें","ઓનલાઇન થાઓ / લોકેશન અપડેટ કરો"],
+  go_offline:["Go offline","ऑफलाइन हों","ઓફલાઇન થાઓ"],
+  my_jobs:["My jobs","मेरे काम","મારાં કામ"],
+  accept:["Accept","स्वीकार करें","સ્વીકારો"],
+  reject:["Reject","मना करें","ના પાડો"],
+  start_work:["Start work","काम शुरू करें","કામ શરૂ કરો"],
+  final_price:["Final amount (₹)","कुल रकम (₹)","કુલ રકમ (₹)"],
+  finish_work:["Mark completed","काम पूरा हुआ","કામ પૂરું થયું"],
+  cash_received:["Cash received","नकद मिल गया","રોકડા મળી ગયા"],
+  map:["🗺️ Map","🗺️ नक्शा","🗺️ નકશો"],
+  bookings:["Bookings","बुकिंग","બુકિંગ"],
+  workers:["Workers","कारीगर","કારીગરો"],
+  settings:["Settings","सेटिंग","સેટિંગ"],
+  total:["Total bookings","कुल बुकिंग","કુલ બુકિંગ"],
+  waiting:["Need a worker","कारीगर चाहिए","કારીગર જોઈએ"],
+  earned:["Payments received","मिला हुआ पैसा","મળેલી રકમ"],
+  choose_worker:["Choose worker","कारीगर चुनें","કારીગર પસંદ કરો"],
+  assign:["Assign","काम दें","કામ સોંપો"],
+  auto:["Auto assign","अपने आप चुनें","આપમેળે પસંદ કરો"],
+  payment_ok:["Payment received","पैसा मिल गया","પૈસા મળી ગયા"],
+  payment_bad:["Payment not found","पैसा नहीं मिला","પૈસા મળ્યા નથી"],
+  approve:["Approve","मंज़ूरी दें","મંજૂરી આપો"],
+  block:["Block","रोकें","બ્લોક કરો"],
+  approved:["Approved","मंज़ूर","મંજૂર"],
+  not_approved:["Not approved","मंज़ूर नहीं","મંજૂર નથી"],
+  active:["Show to customers","ग्राहकों को दिखाएँ","ગ્રાહકોને બતાવો"],
+  price:["Price (₹)","कीमत (₹)","ભાવ (₹)"],
+  save:["Save","सेव करें","સેવ કરો"],
+  saved:["Saved","सेव हो गया","સેવ થયું"],
+  upi_id:["Business UPI ID","बिज़नेस UPI ID","બિઝનેસ UPI ID"],
+  upi_name:["Name shown in UPI","UPI में दिखने वाला नाम","UPI માં દેખાતું નામ"],
+  support:["Help phone number","मदद का फ़ोन नंबर","મદદ માટે ફોન નંબર"],
+  radius:["Worker search distance (km)","कारीगर खोजने की दूरी (km)","કારીગર શોધવાનું અંતર (km)"],
+  err_login:["Wrong email or password.","ईमेल या पासवर्ड गलत है।","ઈમેલ અથવા પાસવર્ડ ખોટો છે."],
+  err_exists:["This email already has an account.","इस ईमेल से खाता पहले से है।","આ ઈમેલથી ખાતું પહેલેથી છે."],
+  err_name:["Enter your name.","अपना नाम लिखें।","તમારું નામ લખો."],
+  err_phone:["Enter a correct mobile number.","सही मोबाइल नंबर लिखें।","સાચો મોબાઇલ નંબર લખો."],
+  err_skills:["Choose at least one work type.","कम से कम एक काम चुनें।","ઓછામાં ઓછું એક કામ પસંદ કરો."],
+  err_time:["Choose a time in the next 60 days.","अगले 60 दिनों का समय चुनें।","આગામી 60 દિવસનો સમય પસંદ કરો."],
+  err_address:["Please write the full address.","कृपया पूरा पता लिखें।","કૃપા કરી પૂરું સરનામું લખો."],
+  err_too_many:["You already have 5 open bookings.","आपकी 5 बुकिंग पहले से चालू हैं।","તમારી 5 બુકિંગ પહેલેથી ચાલુ છે."],
+  err_ref:["UTR must be 12 digits.","UTR 12 अंकों का होना चाहिए।","UTR 12 આંકડાનો હોવો જોઈએ."],
+  err_price:["Enter a correct amount.","सही रकम लिखें।","સાચી રકમ લખો."],
+  err_changed:["This booking has changed. Refreshing.","बुकिंग बदल गई है। दोबारा लोड हो रही है।","બુકિંગ બદલાઈ ગઈ છે. ફરી લોડ થાય છે."],
+  err_no_worker:["No free worker nearby. Assign one yourself.","पास में कोई खाली कारीगर नहीं। खुद चुनें।","નજીકમાં કોઈ ફ્રી કારીગર નથી. જાતે પસંદ કરો."],
+  err_worker:["Choose an approved worker for this service.","इस सेवा का मंज़ूर कारीगर चुनें।","આ સેવાનો મંજૂર કારીગર પસંદ કરો."],
+  err_upi:["This UPI ID looks wrong.","UPI ID गलत लगती है।","UPI ID ખોટી લાગે છે."],
+  err_other:["Something went wrong. Please try again.","कुछ गड़बड़ हुई। फिर कोशिश करें।","કંઈક ખોટું થયું. ફરી પ્રયત્ન કરો."]
+};
+const LANGS = ["en", "hi", "gu"];
+let lang = "en";
+try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+if (!LANGS.includes(lang)) lang = "en";
+function t(key) { return TEXT[key] ? TEXT[key][LANGS.indexOf(lang)] : key; }
+</script>
+  <script>
+// Core: connection, login, tabs and helpers
+let db, me = null, services = [], tab = "", timer = null;
+const $ = (s) => document.querySelector(s);
+const view = () => $("#view");
+
+// Always escape user text before putting it in the page (stops script injection)
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(el._t);
+  el._t = setTimeout(() => (el.style.display = "none"), 3500);
+}
+function showError(error) {
+  console.error(error);
+  const m = error?.message || "";
+  if (TEXT[m]) toast(t(m));
+  else if (/invalid login/i.test(m)) toast(t("err_login"));
+  else if (/already registered/i.test(m)) toast(t("err_exists"));
+  else toast(m || t("err_other"));
+}
+// call a database function
+async function rpc(name, args) {
+  const { data, error } = await db.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+// run a button action once, show errors, then redraw
+async function act(btn, fn, doneKey) {
+  btn.disabled = true;
+  try {
+    await fn();
+    if (doneKey) toast(t(doneKey));
+    await draw();
+  } catch (e) {
+    showError(e);
+    if (e.message === "err_changed") await draw();
+  } finally { btn.disabled = false; }
+}
+function getLocation() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) return reject(new Error("location_fail"));
+    navigator.geolocation.getCurrentPosition(
+      (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude }),
+      () => reject(new Error("location_fail")),
+      { enableHighAccuracy: true, timeout: 15000 });
+  });
+}
+const money = (n) => "₹" + Number(n).toLocaleString("en-IN");
+const dateText = (d) => new Date(d).toLocaleString(lang + "-IN", { dateStyle: "medium", timeStyle: "short" });
+const serviceIcon = (id) => services.find((s) => s.id === id)?.icon || "";
+
+// Top part of every booking card (shared by all three account types)
+function cardHead(b) {
+  return `<div class="top"><b>${serviceIcon(b.service_id)} ${t(b.service_id)} <span class="muted">#${b.id}</span></b>
+    <span class="badge ${b.status}">${t(b.status)}</span></div>
+    <div class="muted">${esc(dateText(b.scheduled_at))}</div>
+    <div>${money(b.price)} · ${t(b.payment_method)} <span class="badge ${b.payment_status}">${t(b.payment_status)}</span></div>
+    ${b.notes ? `<div class="muted">${esc(b.notes)}</div>` : ""}`;
+}
+const callLink = (phone) => phone ? `<a class="btn light" href="tel:${esc(phone)}">${t("call")} ${esc(phone)}</a>` : "";
+
+// ---------- login and signup ----------
+function authScreen(mode = "login") {
+  clearInterval(timer);
+  $("#tabs").innerHTML = "";
+  $("#logout").hidden = true;
+  const isNew = mode === "signup";
+  view().innerHTML = `
+  <form class="card narrow" id="auth">
+    <h2>${t(isNew ? "signup" : "login")}</h2>
+    ${isNew ? `
+      <label>${t("name")}<input name="full_name" required autocomplete="name"></label>
+      <label>${t("phone")}<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>${t("i_am")}<select name="role"><option value="customer">${t("customer")}</option><option value="worker">${t("worker")}</option></select></label>
+      <div class="checks" id="skills" hidden><label>${t("my_skills")}</label>
+        ${services.map((s) => `<label><input type="checkbox" name="skill" value="${s.id}">${s.icon} ${t(s.id)}</label>`).join("")}
+      </div>` : ""}
+    <label>${t("email")}<input name="email" type="email" required autocomplete="email"></label>
+    <label>${t("password")}<input name="password" type="password" minlength="8" required autocomplete="${isNew ? "new-password" : "current-password"}"></label>
+    <button class="wide">${t(isNew ? "signup" : "login")}</button>
+    <button type="button" class="wide light" id="swap">${t(isNew ? "login" : "signup")}</button>
+  </form>`;
+  $("#swap").onclick = () => authScreen(isNew ? "login" : "signup");
+  if (isNew) $("[name=role]").onchange = (e) => ($("#skills").hidden = e.target.value !== "worker");
+  $("#auth").onsubmit = async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target), btn = e.target.querySelector("button");
+    const email = f.get("email").trim(), password = f.get("password");
+    let result;
+    btn.disabled = true;
+    try {
+      if (isNew) {
+        const phone = f.get("phone").replace(/[\s-]/g, ""), role = f.get("role"), skills = f.getAll("skill");
+        if (!/^\+?[0-9]{10,13}$/.test(phone)) throw new Error("err_phone");
+        if (role === "worker" && !skills.length) throw new Error("err_skills");
+        result = await db.auth.signUp({ email, password,
+          options: { data: { full_name: f.get("full_name").trim(), phone, role, services: skills } } });
+      } else {
+        result = await db.auth.signInWithPassword({ email, password });
+      }
+      if (result.error) throw result.error;
+      if (!result.data.session) throw new Error("Check your email to confirm your account.");
+      await enter();
+    } catch (err) { showError(err); btn.disabled = false; }
+  };
+}
+
+// ---------- after login ----------
+const TABS = {
+  customer: ["book", "my_bookings"],
+  worker: ["my_jobs"],
+  admin: ["bookings", "workers", "services", "settings"]
+};
+async function enter() {
+  try {
+    me = await rpc("get_me");
+    if (!me) throw new Error("err_other");
+    await loadServices();
+  } catch (e) {
+    showError(e);
+    await db.auth.signOut();
+    return authScreen();
+  }
+  $("#logout").hidden = false;
+  tab = TABS[me.role][0];
+  await draw();
+  clearInterval(timer);
+  timer = setInterval(autoRefresh, 20000);
+}
+// refresh booking lists, but never while someone is typing or paying
+function autoRefresh() {
+  const busy = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)
+    || [...view().querySelectorAll("input:not([type=checkbox]), textarea")].some((i) => i.value !== i.defaultValue)
+    || [...view().querySelectorAll("select")].some((s) => s.value !== "")
+    || view().querySelector(".qr");
+  if (!document.hidden && !busy && ["my_bookings", "my_jobs", "bookings"].includes(tab)) draw();
+}
+function drawTabs() {
+  const list = TABS[me.role];
+  $("#tabs").innerHTML = list.length < 2 ? "" : list.map((k) =>
+    `<button data-tab="${k}" class="${k === tab ? "on" : ""}">${t(k)}</button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach((b) => (b.onclick = () => { tab = b.dataset.tab; draw(); }));
+}
+async function draw() {
+  if (!me) return;
+  drawTabs();
+  try {
+    me = await rpc("get_me");
+    if (me.role === "customer") await customerView();
+    else if (me.role === "worker") await workerView();
+    else await adminView();
+  } catch (e) { showError(e); }
+}
+async function loadServices() {
+  const { data, error } = await db.from("services").select("*").order("sort");
+  if (error) throw error;
+  services = data;
+}
+
+async function start() {
+  const sel = $("#lang");
+  sel.value = lang;
+  const relabel = () => { document.documentElement.lang = lang; $("#logout").textContent = t("logout"); };
+  relabel();
+  if (!/^https?:\/\//.test(CONFIG.SUPABASE_URL)) {
+    view().innerHTML = `<div class="card">⚙️ Setup needed: open <b>config.js</b> and paste your Supabase URL and publishable key.</div>`;
+    return;
+  }
+  db = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+  sel.onchange = () => {
+    lang = sel.value;
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    relabel();
+    me ? draw() : authScreen();
+  };
+  $("#logout").onclick = async () => { await db.auth.signOut(); me = null; authScreen(); };
+  try {
+    await loadServices();
+    const { data } = await db.auth.getSession();
+    data.session ? await enter() : authScreen();
+  } catch (e) {
+    showError(e);
+    view().innerHTML = `<div class="card">⚠️ Cannot reach the database. Check config.js, your internet, and that database.sql was run.</div>`;
+  }
+}
+</script>
+  <script>
+// Customer: book a service and follow bookings
+let picked = null, spot = null;
+
+async function customerView() {
+  if (tab === "my_bookings") return myBookings();
+  const s = services.find((x) => x.id === picked && x.active);
+  if (!s) return serviceList();
+  view().innerHTML = `
+  <form class="card" id="bookForm">
+    <button type="button" class="light" id="back">${t("back")}</button>
+    <h2>${s.icon} ${t(s.id)}</h2>
+    <div class="muted">${t("starts_at")} ${money(s.price)}</div>
+    <label>${t("when")}<input type="datetime-local" name="when" required></label>
+    <label>${t("address")}<textarea name="address" rows="3" minlength="10" required></textarea></label>
+    <label>${t("notes")}<textarea name="notes" rows="2"></textarea></label>
+    <button type="button" class="wide light" id="loc">${t(spot ? "location_ok" : "use_location")}</button>
+    <div class="muted">${t("location_hint")}</div>
+    <label>${t("pay_by")}<select name="method"><option value="cash">${t("cash")}</option><option value="upi">${t("upi")}</option></select></label>
+    <button class="wide">${t("confirm_booking")}</button>
+  </form>`;
+  $("#back").onclick = () => { picked = null; spot = null; draw(); };
+  $("#loc").onclick = async (e) => {
+    const b = e.currentTarget;
+    try { spot = await getLocation(); b.textContent = t("location_ok"); }
+    catch (err) { showError(err); }
+  };
+  $("#bookForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target), btn = e.target.querySelector(".wide:not(.light)");
+    await act(btn, async () => {
+      await rpc("create_booking", {
+        p_service: s.id, p_when: new Date(f.get("when")).toISOString(),
+        p_address: f.get("address"), p_notes: f.get("notes"),
+        p_lat: spot?.lat ?? null, p_lng: spot?.lng ?? null, p_method: f.get("method") });
+      picked = null; spot = null; tab = "my_bookings";
+    }, "booked");
+  };
+}
+
+function serviceList() {
+  const help = me.settings?.support_phone;
+  view().innerHTML = `<h2>${t("choose_service")}</h2><div class="grid">
+    ${services.filter((s) => s.active).map((s) => `<button class="svc" data-id="${esc(s.id)}">
+      <span class="ico">${esc(s.icon)}</span><b>${t(s.id)}</b>
+      <span class="muted">${t("starts_at")} ${money(s.price)}</span></button>`).join("")}
+  </div>${help ? `<div class="row">${t("help")} ${callLink(help)}</div>` : ""}`;
+  view().querySelectorAll(".svc").forEach((b) => (b.onclick = () => { picked = b.dataset.id; draw(); }));
+}
+
+async function myBookings() {
+  const list = await rpc("list_bookings");
+  const upi = me.settings?.upi_id;
+  view().innerHTML = list.length ? list.map((b) => {
+    const open = ["pending", "assigned", "accepted"].includes(b.status);
+    const due = b.payment_status === "unpaid" && b.status !== "cancelled";
+    const payNow = due && b.status === "completed" && b.payment_method === "upi";
+    const link = `upi://pay?pa=${encodeURIComponent(upi || "")}&pn=${encodeURIComponent(me.settings?.upi_name || "")}&am=${b.price}&cu=INR&tn=${encodeURIComponent("Booking " + b.id)}`;
+    return `<div class="card" data-id="${b.id}">${cardHead(b)}
+      ${b.worker_name ? `<div>${t("worker")}: ${esc(b.worker_name)}</div>` : ""}
+      <div class="row">${callLink(b.worker_phone)}
+        ${due ? `<button class="light" data-do="method" data-m="${b.payment_method === "upi" ? "cash" : "upi"}">${t(b.payment_method === "upi" ? "switch_cash" : "switch_upi")}</button>` : ""}
+        ${open ? `<button class="light" data-do="cancel">${t("cancel")}</button>` : ""}</div>
+      ${payNow && !upi ? `<p>${t("no_upi")}</p>` : ""}
+      ${payNow && upi ? `<a class="btn wide" href="${esc(link)}">${t("pay_upi")}</a>
+        <p class="muted">${t("scan_qr")}: ${esc(upi)}</p>
+        <div class="qr" data-link="${esc(link)}"></div>
+        <button class="light" data-do="copy">${t("copy")}</button>
+        <label>${t("utr")}<input inputmode="numeric" maxlength="12" class="utr"></label>
+        <button class="wide" data-do="paid">${t("i_paid")}</button>` : ""}
+    </div>`;
+  }).join("") : `<p class="muted">${t("none")}</p>`;
+
+  if (window.QRCode) view().querySelectorAll(".qr").forEach((el) => new QRCode(el, { text: el.dataset.link, width: 180, height: 180 }));
+  view().querySelectorAll("[data-do]").forEach((btn) => (btn.onclick = async () => {
+    const card = btn.closest("[data-id]"), id = Number(card.dataset.id), what = btn.dataset.do;
+    if (what === "copy") {
+      try { await navigator.clipboard.writeText(upi); toast(t("copied")); } catch (e) { toast(upi); }
+    } else if (what === "cancel") {
+      if (confirm(t("sure"))) act(btn, () => rpc("cancel_booking", { p_id: id }));
+    } else if (what === "method") {
+      act(btn, () => rpc("set_payment_method", { p_id: id, p_method: btn.dataset.m }));
+    } else {
+      act(btn, () => rpc("claim_upi", { p_id: id, p_ref: card.querySelector(".utr").value.trim() }), "saved");
+    }
+  }));
+}
+</script>
+  <script>
+// Worker dashboard
+async function workerView() {
+  if (!me.approved) { view().innerHTML = `<div class="card">${t("wait_approval")}</div>`; return; }
+  const list = await rpc("list_bookings");
+  view().innerHTML = `
+  <div class="card"><b>${t(me.available ? "online" : "offline")}</b>
+    <div class="row"><button data-do="on">${t("go_online")}</button>
+    ${me.available ? `<button class="light" data-do="off">${t("go_offline")}</button>` : ""}</div></div>
+  ${list.length ? list.map((b) => `<div class="card" data-id="${b.id}">${cardHead(b)}
+    <div>${t("customer")}: ${esc(b.customer_name)}</div>
+    ${b.address ? `<div class="muted">${esc(b.address)}</div>` : ""}
+    ${b.distance_km != null ? `<div class="muted">${esc(b.distance_km)} km</div>` : ""}
+    <div class="row">${callLink(b.customer_phone)}
+      ${b.lat != null && b.lng != null ? `<a class="btn light" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${Number(b.lat)},${Number(b.lng)}">${t("map")}</a>` : ""}
+      ${b.status === "assigned" ? `<button data-do="accept">${t("accept")}</button><button class="light" data-do="reject">${t("reject")}</button>` : ""}
+      ${b.status === "accepted" ? `<button data-do="start">${t("start_work")}</button>` : ""}
+      ${b.status === "completed" && b.payment_method === "cash" && b.payment_status === "unpaid" ? `<button data-do="cash">${t("cash_received")}</button>` : ""}
+    </div>
+    ${b.status === "in_progress" ? `<label>${t("final_price")}<input type="number" min="0" class="price" value="${b.price}"></label>
+      <button class="wide" data-do="finish">${t("finish_work")}</button>` : ""}
+  </div>`).join("") : `<p class="muted">${t("none")}</p>`}`;
+
+  view().querySelectorAll("[data-do]").forEach((btn) => (btn.onclick = () => {
+    const card = btn.closest("[data-id]"), id = Number(card?.dataset.id), what = btn.dataset.do;
+    act(btn, async () => {
+      if (what === "on") {
+        const p = await getLocation();
+        await rpc("worker_set_status", { p_available: true, p_lat: p.lat, p_lng: p.lng });
+      } else if (what === "off") await rpc("worker_set_status", { p_available: false, p_lat: null, p_lng: null });
+      else if (what === "accept" || what === "reject") await rpc("worker_respond", { p_id: id, p_accept: what === "accept" });
+      else if (what === "start") await rpc("worker_progress", { p_id: id, p_action: "start", p_price: null });
+      else if (what === "finish") {
+        const v = card.querySelector(".price").value;
+        if (v === "") throw new Error("err_price");
+        await rpc("worker_progress", { p_id: id, p_action: "complete", p_price: Math.round(Number(v)) });
+      } else await rpc("confirm_payment", { p_id: id, p_received: true });
+    });
+  }));
+}
+</script>
+  <script>
+// Admin dashboard
+async function adminView() {
+  if (tab === "workers") return adminWorkers();
+  if (tab === "services") return adminServices();
+  if (tab === "settings") return adminSettings();
+  const [list, workers] = await Promise.all([rpc("list_bookings"), rpc("admin_list_workers")]);
+  const earned = list.filter((b) => b.payment_status === "paid").reduce((a, b) => a + b.price, 0);
+  view().innerHTML = `
+  <div class="stats">${[["total", list.length], ["waiting", list.filter((b) => b.status === "pending").length], ["earned", money(earned)]]
+    .map(([k, v]) => `<div class="card"><b>${v}</b><div class="muted">${t(k)}</div></div>`).join("")}</div>
+  ${list.length ? list.map((b) => `<div class="card" data-id="${b.id}">${cardHead(b)}
+    <div>${t("customer")}: ${esc(b.customer_name)}</div><div class="muted">${esc(b.address)}</div>
+    ${b.worker_name ? `<div>${t("worker")}: ${esc(b.worker_name)}</div>` : ""}
+    ${b.upi_ref ? `<div class="muted">UTR: ${esc(b.upi_ref)}</div>` : ""}
+    <div class="row">${callLink(b.customer_phone)}</div>
+    ${["pending", "assigned", "accepted"].includes(b.status) ? `<div class="row">
+      <select class="who"><option value="">${t("choose_worker")}</option>
+      ${workers.filter((w) => w.approved && w.services.includes(b.service_id)).map((w) => `<option value="${w.id}">${esc(w.full_name)}${w.available ? " 🟢" : ""}</option>`).join("")}</select>
+      <button data-do="assign">${t("assign")}</button>
+      ${b.status === "pending" ? `<button class="light" data-do="auto">${t("auto")}</button>` : ""}
+      <button class="light" data-do="cancel">${t("cancel")}</button></div>` : ""}
+    ${b.status === "completed" && b.payment_status !== "paid" ? `<div class="row">
+      <button data-do="ok">${t("payment_ok")}</button><button class="light" data-do="bad">${t("payment_bad")}</button></div>` : ""}
+  </div>`).join("") : `<p class="muted">${t("none")}</p>`}`;
+
+  view().querySelectorAll("[data-do]").forEach((btn) => (btn.onclick = () => {
+    const card = btn.closest("[data-id]"), id = Number(card.dataset.id), what = btn.dataset.do;
+    if (what === "cancel" && !confirm(t("sure"))) return;
+    act(btn, async () => {
+      if (what === "assign") {
+        const w = card.querySelector(".who").value;
+        if (!w) throw new Error("err_worker");
+        await rpc("admin_assign", { p_id: id, p_worker: w });
+      } else if (what === "auto") await rpc("admin_auto_assign", { p_id: id });
+      else if (what === "cancel") await rpc("cancel_booking", { p_id: id });
+      else await rpc("confirm_payment", { p_id: id, p_received: what === "ok" });
+    });
+  }));
+}
+
+async function adminWorkers() {
+  const list = await rpc("admin_list_workers");
+  view().innerHTML = list.length ? list.map((w) => `<div class="card">
+    <div class="top"><b>${esc(w.full_name)}</b><span class="badge ${w.approved ? "paid" : "pending"}">${t(w.approved ? "approved" : "not_approved")}</span></div>
+    <div class="muted">${w.services.map((s) => t(s)).join(", ")}</div>
+    <div class="row">${callLink(w.phone)}<button data-id="${w.id}" data-ok="${w.approved ? "" : "1"}">${t(w.approved ? "block" : "approve")}</button></div>
+  </div>`).join("") : `<p class="muted">${t("none")}</p>`;
+  view().querySelectorAll("[data-id]").forEach((btn) => (btn.onclick = () => {
+    if (!btn.dataset.ok && !confirm(t("sure"))) return;
+    act(btn, () => rpc("admin_set_approval", { p_worker: btn.dataset.id, p_approved: !!btn.dataset.ok }), "saved");
+  }));
+}
+
+async function adminServices() {
+  await loadServices();
+  view().innerHTML = services.map((s) => `<div class="card" data-id="${esc(s.id)}"><b>${esc(s.icon)} ${t(s.id)}</b>
+    <label>${t("price")}<input type="number" min="0" value="${s.price}" class="price"></label>
+    <label><input type="checkbox" class="active" ${s.active ? "checked" : ""}>${t("active")}</label>
+    <button>${t("save")}</button></div>`).join("");
+  view().querySelectorAll("button").forEach((btn) => (btn.onclick = () => {
+    const c = btn.closest("[data-id]"), v = c.querySelector(".price").value;
+    act(btn, async () => {
+      if (v === "") throw new Error("err_price");
+      await rpc("admin_update_service", { p_id: c.dataset.id, p_price: Math.round(Number(v)), p_active: c.querySelector(".active").checked });
+    }, "saved");
+  }));
+}
+
+function adminSettings() {
+  const s = me.settings;
+  view().innerHTML = `<form class="card" id="set">
+    <label>${t("upi_id")}<input name="upi" value="${esc(s.upi_id)}"></label>
+    <label>${t("upi_name")}<input name="name" value="${esc(s.upi_name)}"></label>
+    <label>${t("support")}<input name="phone" type="tel" value="${esc(s.support_phone)}"></label>
+    <label>${t("radius")}<input name="radius" type="number" min="1" max="500" required value="${s.radius_km}"></label>
+    <button class="wide">${t("save")}</button></form>`;
+  $("#set").onsubmit = (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    act(e.target.querySelector("button"), () => rpc("admin_update_settings", {
+      p_upi: f.get("upi").trim(), p_name: f.get("name").trim(), p_phone: f.get("phone").trim(), p_radius: Number(f.get("radius")) }), "saved");
+  };
+}
+</script>
+  <script>start();</script>
+</body>
+</html>
