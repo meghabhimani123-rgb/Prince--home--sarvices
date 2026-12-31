@@ -46,6 +46,24 @@ button:disabled{opacity:.5}
 .qr{background:#fff;padding:12px;width:max-content;margin:10px 0;border-radius:8px}
 #toast{display:none;position:fixed;left:16px;right:16px;bottom:16px;background:#fff;color:#000;padding:12px;border-radius:10px;text-align:center}
 </style>
+  <style>
+/* 3D homepage hero (only on the login screen and the customer's service list) */
+#hero{position:relative;max-width:728px;height:300px;margin:12px 16px 0;border-radius:18px;overflow:hidden;border:1px solid #8a6a1f;
+ background:radial-gradient(ellipse at 50% 70%,#14307a 0,#07102b 45%,#000 80%);box-shadow:0 0 28px #1f4fd855;animation:rise .8s ease both}
+@media(min-width:760px){#hero{margin:12px auto 0;height:360px}}
+#hero svg,#hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hero canvas{opacity:0;transition:opacity 1s;touch-action:pan-y}
+#hero.live canvas{opacity:1}
+#hero svg{transition:opacity 1s}
+#hero.live svg{opacity:0}
+#hero p{position:absolute;left:8px;right:8px;bottom:8px;margin:0;text-align:center;color:#ffd96b;font-weight:700;text-shadow:0 0 10px #000,0 0 4px #000}
+body.home .svc{border-color:#5c4a1c;animation:rise .6s ease both;transition:border-color .2s,box-shadow .2s}
+body.home .svc:active{border-color:#ffd25a;box-shadow:0 0 16px #2b5cff88}
+body.home .svc:nth-child(2n){animation-delay:.08s}
+body.home #auth{animation:rise .7s .15s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#hero,body.home .svc,body.home #auth{animation:none}}
+</style>
 </head>
 <body>
   <header>
@@ -60,6 +78,16 @@ button:disabled{opacity:.5}
     </div>
   </header>
   <nav id="tabs"></nav>
+  <section id="hero" hidden aria-hidden="true">
+    <svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet">
+      <ellipse cx="180" cy="232" rx="135" ry="26" fill="#0b1d52" stroke="#d9a62e" stroke-width="3"/>
+      <path d="M105 140h150v92H105z" fill="#e9e4d8"/>
+      <path d="M88 145L180 70l92 75z" fill="#173a99" stroke="#ffcc4d" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M163 180h34v52h-34z" fill="#8a5a14"/>
+      <path d="M118 165h30v28h-30zM212 165h30v28h-30z" fill="#ffd96b"/>
+    </svg>
+    <p></p>
+  </section>
   <main id="view"><p class="muted">Loading…</p></main>
   <div id="toast" role="status"></div>
 
@@ -602,5 +630,229 @@ function adminSettings() {
 }
 </script>
   <script>start();</script>
+  <script>
+// 3D homepage hero. Separate from the app code: it only watches which screen is shown.
+(() => {
+  const hero = document.getElementById("hero"), view = document.getElementById("view");
+  const TAGLINE = { en: "Your Home… Our Priority", hi: "आपका घर… हमारी प्राथमिकता", gu: "તમારું ઘર… અમારી પ્રાથમિકતા" };
+  let started = false, onScreen = true, api = null;
+
+  const label = () => (hero.querySelector("p").textContent = TAGLINE[document.documentElement.lang] || TAGLINE.en);
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  label();
+
+  function update() {
+    const login = view.querySelector("#auth") && !view.querySelector("[name=full_name]");
+    const home = !!(login || view.querySelector(".grid .svc"));
+    hero.hidden = !home;
+    document.body.classList.toggle("home", home);
+    if (home && !started) { started = true; load(); }
+    api?.run();
+  }
+  new MutationObserver(update).observe(view, { childList: true });
+  document.addEventListener("visibilitychange", () => api?.run());
+  if (window.IntersectionObserver) new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; api?.run(); }).observe(hero);
+  update();
+
+  // Weak phones, data saver and reduced motion keep the still picture
+  async function load() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (navigator.connection?.saveData || (navigator.deviceMemory || 4) <= 2) return;
+    try {
+      const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js");
+      api = build(THREE);
+      api.run();
+    } catch (e) { console.warn("3D not available", e); }
+  }
+
+  function build(T) {
+    const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    hero.insertBefore(renderer.domElement, hero.querySelector("p"));
+
+    const scene = new T.Scene(), camera = new T.PerspectiveCamera(34, 1, 0.1, 100);
+    scene.add(new T.HemisphereLight(0x8fb0ff, 0x140d05, 0.9));
+    const sun = new T.DirectionalLight(0xffdca0, 2.4);
+    sun.position.set(5, 8, 6);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 });
+    sun.shadow.bias = -0.0005;
+    sun.shadow.normalBias = 0.02;
+    scene.add(sun);
+    const rim = new T.DirectionalLight(0x2b5cff, 3);
+    rim.position.set(-6, 3, -5);
+    scene.add(rim);
+
+    const mat = (color, extra) => new T.MeshStandardMaterial({ color, roughness: 0.7, ...extra });
+    const wall = mat(0xeee6d5), roof = mat(0x1c43ad, { roughness: 0.4, metalness: 0.3 }),
+      gold = mat(0xffc23d, { roughness: 0.3, metalness: 0.7, emissive: 0x4a3000 }),
+      wood = mat(0x7a4a12), stone = mat(0x565d6e),
+      glass = mat(0xffd46a, { emissive: 0xffb020, emissiveIntensity: 1.1 }),
+      leaf = mat(0x1f6b45, { flatShading: true });
+
+    const house = new T.Group();
+    scene.add(house);
+    function add(geo, material, x, y, z, parent = house) {
+      const m = new T.Mesh(geo, material);
+      m.position.set(x, y, z);
+      m.castShadow = m.receiveShadow = true;
+      parent.add(m);
+      return m;
+    }
+    const box = (w, h, d, material, x, y, z) => add(new T.BoxGeometry(w, h, d), material, x, y, z);
+
+    // ground
+    add(new T.CylinderGeometry(3, 3.15, 0.25, 48), mat(0x0e2258, { roughness: 0.9 }), 0, -0.125, 0);
+    add(new T.TorusGeometry(3.05, 0.05, 8, 72), gold, 0, 0, 0).rotation.x = Math.PI / 2;
+    box(0.6, 0.04, 1.4, stone, -0.4, 0.02, 1.75);
+
+    // gable roof: a triangle pushed back, with gold edges
+    function gable(w, h, d, x, y, z) {
+      const shape = new T.Shape();
+      shape.moveTo(-w / 2, 0); shape.lineTo(0, h); shape.lineTo(w / 2, 0);
+      add(new T.ExtrudeGeometry(shape, { depth: d, bevelEnabled: false }), wall, x, y, z - d / 2);
+      const len = Math.hypot(w / 2 + 0.2, h + 0.14), tilt = Math.atan2(h, w / 2);
+      for (const side of [-1, 1]) {
+        const cx = x + side * (w / 4 + 0.07), cy = y + h / 2 + 0.05;
+        box(len, 0.1, d + 0.3, roof, cx, cy, z).rotation.z = -side * tilt;
+        for (const end of [-1, 1]) box(len, 0.13, 0.07, gold, cx, cy, z + end * (d / 2 + 0.16)).rotation.z = -side * tilt;
+      }
+    }
+
+    // main house and side wing
+    box(2.2, 1.5, 1.8, wall, -0.4, 0.75, 0);
+    gable(2.2, 1, 1.8, -0.4, 1.5, 0);
+    box(1.2, 1, 1.4, wall, 1.3, 0.5, -0.1);
+    gable(1.2, 0.55, 1.4, 1.3, 1, -0.1);
+    box(0.3, 0.9, 0.3, stone, -1.05, 2.2, -0.4);
+    box(0.4, 0.1, 0.4, gold, -1.05, 2.68, -0.4);
+
+    box(0.56, 0.95, 0.08, gold, -0.4, 0.48, 0.91);
+    box(0.44, 0.86, 0.08, wood, -0.4, 0.45, 0.94);
+    add(new T.SphereGeometry(0.035, 8, 8), gold, -0.27, 0.45, 1);
+    function pane(x, y, z, turn) {
+      const g = new T.Group();
+      g.position.set(x, y, z); g.rotation.y = turn; house.add(g);
+      add(new T.BoxGeometry(0.52, 0.48, 0.05), gold, 0, 0, 0, g);
+      add(new T.BoxGeometry(0.44, 0.4, 0.05), glass, 0, 0, 0.02, g);
+      add(new T.BoxGeometry(0.03, 0.4, 0.02), wood, 0, 0, 0.055, g);
+      add(new T.BoxGeometry(0.44, 0.03, 0.02), wood, 0, 0, 0.055, g);
+    }
+    pane(-1.08, 0.85, 0.91, 0); pane(0.28, 0.85, 0.91, 0); pane(1.35, 0.55, 0.61, 0);
+    pane(-1.51, 0.85, 0, -Math.PI / 2); pane(1.91, 0.55, -0.1, Math.PI / 2);
+    pane(-0.95, 0.85, -0.91, Math.PI); pane(0.15, 0.85, -0.91, Math.PI);
+
+    // trees, bushes and lamp
+    for (const [x, z, s] of [[-2.25, -0.4, 1], [2.2, -1.2, 0.8], [-1.3, -1.9, 0.7]]) {
+      add(new T.CylinderGeometry(0.07, 0.1, 0.5, 8), wood, x, 0.25, z);
+      add(new T.IcosahedronGeometry(0.45 * s, 1), leaf, x, 0.5 + 0.35 * s, z);
+    }
+    for (const [x, z] of [[-1.35, 1.15], [0.45, 1.15], [1.75, 0.85]])
+      add(new T.IcosahedronGeometry(0.2, 1), leaf, x, 0.14, z);
+    add(new T.CylinderGeometry(0.035, 0.05, 1.1, 8), stone, 0.9, 0.55, 2);
+    add(new T.SphereGeometry(0.11, 12, 12), glass, 0.9, 1.17, 2);
+
+    // soft glow sprites
+    const c = document.createElement("canvas");
+    c.width = c.height = 64;
+    const g = c.getContext("2d"), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, "rgba(255,255,255,1)"); grad.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+    const dot = new T.CanvasTexture(c);
+    function glow(color, size, x, y, z) {
+      const s = new T.Sprite(new T.SpriteMaterial({ map: dot, color, transparent: true, blending: T.AdditiveBlending, depthWrite: false }));
+      s.position.set(x, y, z); s.scale.setScalar(size); house.add(s);
+      return s;
+    }
+    const glows = [glow(0xffb52e, 1.1, 0.9, 1.17, 2), glow(0xffa51f, 0.9, -1.08, 0.85, 1.05), glow(0xffa51f, 0.9, 0.28, 0.85, 1.05)];
+    glows.forEach((s) => (s.material.opacity = 0.45));
+    const porch = new T.PointLight(0xffaa33, 5, 6);
+    porch.position.set(-0.4, 1.3, 1.5);
+    house.add(porch);
+
+    // floating golden crown
+    const crown = new T.Group();
+    add(new T.CylinderGeometry(0.32, 0.27, 0.17, 20, 1, true), mat(0xffc23d, { metalness: 0.7, roughness: 0.3, emissive: 0x5a3a00, side: T.DoubleSide }), 0, 0, 0, crown);
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      add(new T.ConeGeometry(0.08, 0.24, 4), gold, Math.cos(a) * 0.29, 0.19, Math.sin(a) * 0.29, crown);
+    }
+    crown.position.set(-0.4, 3.15, 0);
+    house.add(crown);
+
+    // floating particles
+    function particles(color, count) {
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) pos.set([(Math.random() - 0.5) * 10, Math.random() * 5, (Math.random() - 0.5) * 8], i * 3);
+      const geo = new T.BufferGeometry();
+      geo.setAttribute("position", new T.BufferAttribute(pos, 3));
+      const p = new T.Points(geo, new T.PointsMaterial({ color, size: 0.09, map: dot, transparent: true, blending: T.AdditiveBlending, depthWrite: false }));
+      scene.add(p);
+      return p;
+    }
+    const dust = [particles(0xffc94d, 70), particles(0x4d7dff, 70)];
+
+    let frame = 0, last = 0, time = 0, width = 0, height = 0, slowFrames = 0, frames = 0, still = false;
+
+    function draw(now) {
+      frame = requestAnimationFrame(draw);
+      if (last && now - last < 31) return; // about 30 frames a second saves battery
+      const gap = last ? now - last : 33;
+      last = now;
+      time += Math.min(gap, 100) / 1000;
+
+      const w = hero.clientWidth, h = hero.clientHeight;
+      if (w !== width || h !== height) {
+        width = w; height = h;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      const t = Math.min(time / 1.6, 1), enter = 1 - Math.pow(1 - t, 3); // entrance
+      house.scale.setScalar(0.6 + 0.4 * enter);
+      house.rotation.y = -0.5 + time * 0.22 + (1 - enter) * -1.2;
+      const far = Math.max(10.5, 12.5 / camera.aspect);
+      camera.position.set(Math.sin(time * 0.25) * 0.7, 4 + Math.sin(time * 0.37) * 0.3 + (1 - enter) * 2, far);
+      camera.lookAt(0, 1.3, 0);
+      crown.position.y = 3.15 + Math.sin(time * 1.5) * 0.1;
+      crown.rotation.y = time * 0.8;
+      glows.forEach((s, i) => (s.material.opacity = 0.4 + Math.sin(time * 2 + i) * 0.12));
+      dust.forEach((p, i) => {
+        p.rotation.y = time * (i ? -0.04 : 0.05);
+        p.position.y = Math.sin(time * 0.6 + i * 2) * 0.2;
+      });
+      renderer.render(scene, camera);
+      hero.classList.add("live");
+
+      // slow phone: first lower the quality, then stop and keep the last frame
+      if (time > 2) { frames++; if (gap > 70) slowFrames++; }
+      if (frames === 60) {
+        if (slowFrames > 30) {
+          if (renderer.shadowMap.enabled) {
+            renderer.shadowMap.enabled = false;
+            sun.castShadow = false;
+            renderer.setPixelRatio(1);
+            width = 0;
+          } else { still = true; stop(); }
+        }
+        frames = slowFrames = 0;
+      }
+    }
+    function stop() { cancelAnimationFrame(frame); frame = 0; last = 0; }
+    function run() {
+      const go = !hero.hidden && onScreen && !document.hidden && !still;
+      if (go && !frame) frame = requestAnimationFrame(draw);
+      else if (!go && frame) stop();
+    }
+    renderer.domElement.addEventListener("webglcontextlost", () => { still = true; stop(); hero.classList.remove("live"); });
+    return { run };
+  }
+})();
+</script>
+
 </body>
 </html>
